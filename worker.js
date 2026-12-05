@@ -1,4 +1,3 @@
-cat << 'EOF' > worker.js
 export default {
   async fetch(request, env) {
     if (request.headers.get("Upgrade") !== "websocket") {
