@@ -10,7 +10,7 @@ export default {
   }
 };
 
-export class GameRoom {
+export class ROOMS {
   constructor(state, env) {
     this.state = state;
     this.rooms = new Map(); // code -> { max, players: Map<id, { ws, name, gender }> }
