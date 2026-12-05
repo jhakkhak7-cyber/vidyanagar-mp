@@ -238,6 +238,21 @@ export class RoomManager {
       else if (d.type === "emote" && currentCode) {
         broadcast(currentCode, { type: "emote", id: pid, eid: d.eid, fbx: d.fbx }, pid);
       }
+            else if (d.type === "chat" && currentCode) {
+        broadcast(currentCode, {
+          type: "chat",
+          id: pid,
+          name: d.name || "Player",
+          text: String(d.text || "").slice(0, 140)
+        }, pid);
+      }
+      else if (d.type === "voice" && currentCode) {
+        broadcast(currentCode, {
+          type: "voice",
+          id: pid,
+          data: d.data
+        }, pid);
+      }
     });
 
     server.addEventListener("close", leaveRoom);
